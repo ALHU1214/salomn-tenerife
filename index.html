@@ -1433,5 +1433,22 @@
 })();
 </script>
 
+<script>
+/* Medición de clics en los botones de contacto (14-dic-2026). Solo se envía si la persona aceptó las
+   cookies analíticas: gtag no existe hasta entonces. En Analytics: llamar, whatsapp y pedir_glovo. */
+(function () {
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a || typeof window.gtag !== 'function') return;
+        var h = a.getAttribute('href');
+        var evento = /^tel:/.test(h) ? 'llamar'
+            : /wa\.me|whatsapp\.com/.test(h) ? 'whatsapp'
+            : /glovoapp\.com/.test(h) ? 'pedir_glovo' : null;
+        if (!evento) return;
+        var zona = a.closest('[id]');
+        gtag('event', evento, { boton: a.className || 'enlace', seccion: zona ? zona.id : 'pagina' });
+    });
+})();
+</script>
 </body>
 </html>
