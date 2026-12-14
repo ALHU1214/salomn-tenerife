@@ -1,10 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://salomtenerife.com/</loc>
-    <lastmod>2026-08-22</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://salomtenerife.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://salomtenerife.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://salomtenerife.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://salomtenerife.com/"/>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://salomtenerife.com/en/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://salomtenerife.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://salomtenerife.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://salomtenerife.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://salomtenerife.com/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://salomtenerife.com/fr/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://salomtenerife.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://salomtenerife.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://salomtenerife.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://salomtenerife.com/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://salomtenerife.com/aviso-legal.html</loc>

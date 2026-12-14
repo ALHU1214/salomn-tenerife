@@ -10,6 +10,10 @@
     <title>SALOMN TENERIFE | Restaurante Africano en Santa Cruz de Tenerife</title>
     <meta name="description" content="Restaurante africano en Santa Cruz de Tenerife. Cocina senegalesa tradicional: Thieboudienne, Maafé, Yassa y más. Precio único 10,60€. Pídenos también en Glovo. Plaza San Juan Bautista, 4.">
     <link rel="canonical" href="https://salomtenerife.com/">
+    <link rel="alternate" hreflang="es" href="https://salomtenerife.com/">
+    <link rel="alternate" hreflang="en" href="https://salomtenerife.com/en/">
+    <link rel="alternate" hreflang="fr" href="https://salomtenerife.com/fr/">
+    <link rel="alternate" hreflang="x-default" href="https://salomtenerife.com/">
     <link rel="icon" href="assets/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <meta name="theme-color" content="#0C0905">
@@ -537,6 +541,10 @@
             .ck-banner { padding-left:max(24px, env(safe-area-inset-left)); padding-right:max(24px, env(safe-area-inset-right)); }
             .wa-float, .phone-float { right:max(16px, env(safe-area-inset-right)); }
         }
+        /* Selector de idioma (14-dic-2026) */
+        .nav-lang { display:flex; gap:14px; align-items:center; }
+        .nav-links .nav-lang a { letter-spacing:.12em; }
+        .nav-links .nav-lang a[aria-current="true"] { color:var(--gold); }
     </style>
 
     <!-- Schema JSON-LD -->
@@ -735,6 +743,7 @@
         <li><a href="#nosotros" onclick="closeNav()">Nosotros</a></li>
         <li><a href="#carta"    onclick="closeNav()">Carta</a></li>
         <li><a href="#contacto" onclick="closeNav()">Reservas</a></li>
+        <li class="nav-lang"><a href="/" hreflang="es" lang="es" title="Español" aria-current="true">ES</a><a href="/en/" hreflang="en" lang="en" title="English">EN</a><a href="/fr/" hreflang="fr" lang="fr" title="Français">FR</a></li>
     </ul>
     <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
         <span></span><span></span><span></span>
