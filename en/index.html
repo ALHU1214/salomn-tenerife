@@ -40,7 +40,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Great+Vibes&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Lato:wght@400;700&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         picture { display:contents; }
@@ -108,10 +108,6 @@
         .hero-title em { font-style:normal; color:var(--text); font-size:.65em; display:block; }
         .hero-tagline { font-family:'Cormorant Garamond',serif; font-size:clamp(15px,2.2vw,22px); font-style:italic; font-weight:300; color:rgba(242,234,216,.65); margin-bottom:52px; line-height:1.65; }
         .hero-actions { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
-        .hero-scroll-hint { position:absolute; bottom:36px; left:50%; transform:translateX(-50%); z-index:2; display:flex; flex-direction:column; align-items:center; gap:10px; }
-        .hero-scroll-hint span { font-size:9px; letter-spacing:.4em; text-transform:uppercase; color:var(--text-muted); }
-        .scroll-line { width:1px; height:48px; background:linear-gradient(to bottom, var(--gold), transparent); animation:lineDown 2s ease-in-out infinite; }
-        @keyframes lineDown { 0%{transform:scaleY(0);transform-origin:top} 50%{transform:scaleY(1);transform-origin:top} 51%{transform:scaleY(1);transform-origin:bottom} 100%{transform:scaleY(0);transform-origin:bottom} }
 
         /* ── BUTTONS ─────────────────────────────────────── */
         .btn-primary { display:inline-flex; align-items:center; gap:10px; padding:15px 36px; background:var(--primary); color:var(--text); text-decoration:none; font-size:11px; letter-spacing:.28em; text-transform:uppercase; transition:background .3s; }
@@ -342,6 +338,7 @@
         /* Notificación guardado */
         .admin-toast { position:fixed; bottom:32px; left:50%; transform:translateX(-50%) translateY(80px); background:var(--primary); color:white; padding:12px 28px; font-size:12px; letter-spacing:.2em; text-transform:uppercase; z-index:9999; transition:transform .4s ease; }
         .admin-toast.show { transform:translateX(-50%) translateY(0); }
+        .admin-toast:not(.show) { visibility:hidden; transition:transform .4s ease, visibility 0s .4s; } /* en el móvil asomaba por abajo */
 
         /* ── TABLET / SMALL LAPTOP (≤900px) ─────────────── */
         @media (max-width:900px) {
@@ -407,7 +404,6 @@
             .hero-logo-wrap img { width:160px; }
             .hero-eyebrow { font-size:8px; letter-spacing:.25em; margin-bottom:14px; }
             .hero-tagline { font-size:14px; margin-bottom:32px; line-height:1.7; }
-            .hero-scroll-hint { display:none; }
             .btn-primary, .btn-ghost { max-width:100%; padding:14px 20px; font-size:10px; letter-spacing:.2em; }
             .marquee-band { height:46px; }
             .marquee-text { font-size:18px; padding-right:48px; }
@@ -459,7 +455,6 @@
 
         @media (prefers-reduced-motion:reduce) {
             .rv,.rv-l,.rv-r { opacity:1; transform:none; transition:none; }
-            .scroll-line { animation:none; }
         }
     
         /* -- AVISO DE COOKIES (barra inferior) ------------------------- */
@@ -541,10 +536,85 @@
             .ck-banner { padding-left:max(24px, env(safe-area-inset-left)); padding-right:max(24px, env(safe-area-inset-right)); }
             .wa-float, .phone-float { right:max(16px, env(safe-area-inset-right)); }
         }
-        /* Selector de idioma (14-dic-2026) */
-        .nav-lang { display:flex; gap:14px; align-items:center; }
-        .nav-links .nav-lang a { letter-spacing:.12em; }
-        .nav-links .nav-lang a[aria-current="true"] { color:var(--gold); }
+        /* ══ LEGIBILIDAD, BOTONES Y SELECTOR DE IDIOMA (15-dic-2026) ══════════
+           Álvaro: «mejora la tipografía, que sea legible, la de ahora cuesta».
+           Mismas fuentes que antes, pero sin los pesos finos, más grandes y con más contraste. */
+        :root { --text-muted:#B3A38A; }
+        body { -webkit-font-smoothing:antialiased; }
+        .nav-logo, .footer-logo { font-weight:500; }
+        .sec-title, .glovo-title, .drink-feature-name, .postre-title, .price-badge .big, .stat-num,
+        .drink-feature-price-main, .postre-price, .admin-panel h2, .ck-title { font-weight:500; }
+        .menu-card-body h3 { font-size:24px; font-weight:600; }
+        .hero-tagline { font-size:clamp(18px,2.4vw,24px); font-weight:500; color:rgba(242,234,216,.9); }
+        /* etiquetas pequeñas en mayúsculas: más grandes, en negrita y menos separadas */
+        .sec-label, .hero-eyebrow, .status-badge, .stat-lbl, .price-badge .lbl, .drink-feature-label,
+        .postre-eyebrow, .glovo-badge, .detail-body strong, .reviews-label, .review-write-link,
+        .unavailable-badge { font-size:12px; font-weight:700; letter-spacing:.16em; }
+        .hero-eyebrow { letter-spacing:.22em; }
+        .nav-links a { font-size:12.5px; font-weight:700; letter-spacing:.16em; color:rgba(242,234,216,.85); }
+        /* texto corrido */
+        .about-body p, .contact-info p, .glovo-sub { font-size:17px; font-weight:400; line-height:1.75; color:rgba(242,234,216,.88); }
+        .detail-body span { font-size:16px; font-weight:400; color:rgba(242,234,216,.9); }
+        .menu-card-body p { font-size:15px; font-weight:400; line-height:1.6; color:rgba(242,234,216,.8); }
+        .menu-price { font-size:16px; font-weight:700; letter-spacing:.04em; }
+        .drink-feature-desc { font-size:15px; font-weight:400; font-style:normal; color:rgba(242,234,216,.8); }
+        .drink-feature-price-main span, .drink-feature-price-alt { font-size:13px; }
+        .postre-desc { font-size:16px; font-weight:400; color:rgba(242,234,216,.85); }
+        .review-body { font-size:15.5px; font-weight:400; font-style:normal; line-height:1.7; color:rgba(242,234,216,.92); }
+        .review-author { font-size:15px; font-weight:700; }
+        .review-ago { font-size:13px; }
+        .footer-copy, .footer-links a, .footer-link-btn, .footer-social-link { font-size:13.5px; }
+        .marquee-text { font-weight:500; color:rgba(242,234,216,.32); }
+        .ck-text, .ck-group-txt p { color:rgba(242,234,216,.8); }
+
+        /* botones: letra más grande, esquinas suaves (como el de Glovo y los de cookies) y más fáciles de pulsar */
+        .btn-primary, .btn-ghost, .btn-glovo { min-height:52px; padding:0 30px; border-radius:10px; font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; justify-content:center; transition:background .3s, border-color .3s, color .3s, transform .2s, box-shadow .3s; }
+        .btn-primary { box-shadow:0 6px 22px rgba(196,82,42,.35); }
+        .btn-primary:hover { transform:translateY(-1px); box-shadow:0 10px 28px rgba(196,82,42,.45); }
+        .btn-ghost { background:rgba(12,9,5,.45); border-color:rgba(242,234,216,.55); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+        .btn-ghost:hover { background:rgba(12,9,5,.6); }
+        .btn-glovo { width:auto; height:auto; gap:10px; color:var(--glovo-dk); text-decoration:none; }
+        .btn-glovo:hover { transform:translateY(-1px); }
+        .btn-glovo svg { width:20px; height:20px; }
+        .btn-primary:focus-visible, .btn-ghost:focus-visible, .btn-glovo:focus-visible, .btn-glovo-big:focus-visible { outline:2px solid var(--gold-lt); outline-offset:3px; }
+        .btn-glovo-big span { font-size:13px; letter-spacing:.14em; }
+
+        /* selector de idioma, con el mismo filete dorado que los iconos de contacto */
+        .nav-lang { display:flex; align-items:center; gap:2px; border:1px solid rgba(201,146,28,.35); border-radius:999px; padding:3px; }
+        .nav-links .nav-lang a { padding:6px 11px; border-radius:999px; font-size:11.5px; letter-spacing:.1em; color:rgba(242,234,216,.72); }
+        .nav-links .nav-lang a:hover { color:var(--gold-lt); }
+        .nav-links .nav-lang a[aria-current="true"] { background:rgba(201,146,28,.2); color:var(--gold-lt); }
+        .nav-links { align-items:center; }
+
+        /* «Nuestra historia»: fuera el panal; motivos de tela africana (bogolan) dibujados en dorado */
+        #nosotros::before {
+            opacity:1;
+            background:
+                radial-gradient(ellipse 55% 65% at 12% 35%, rgba(196,82,42,.16), transparent 70%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160' fill='none' stroke='%23C9921C' stroke-opacity='.06' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 20l10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10'/%3E%3Cpath d='M40 44v12M34 50h12M120 44v12M114 50h12'/%3E%3Ccircle cx='40' cy='100' r='14'/%3E%3Ccircle cx='40' cy='100' r='5'/%3E%3Ccircle cx='120' cy='100' r='14'/%3E%3Ccircle cx='120' cy='100' r='5'/%3E%3Cpath d='M80 86l12 14-12 14-12-14z'/%3E%3Cpath d='M0 140h160M0 148h160'/%3E%3Cg fill='%23C9921C' fill-opacity='.06' stroke='none'%3E%3Ccircle cx='20' cy='50' r='3'/%3E%3Ccircle cx='80' cy='50' r='3'/%3E%3Ccircle cx='140' cy='50' r='3'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 160px 160px repeat,
+                var(--surface);
+        }
+
+        @media (max-width:900px) {
+            .btn-primary, .btn-ghost, .btn-glovo { width:100%; max-width:300px; }
+            .nav-links.open a { font-size:16px; }
+            .nav-links.open .nav-lang a { font-size:14px; padding:9px 16px; }
+        }
+        @media (max-width:540px) {
+            .hero-eyebrow { font-size:11px; letter-spacing:.14em; }
+            .btn-primary, .btn-ghost, .btn-glovo { max-width:100%; padding:0 20px; font-size:12.5px; letter-spacing:.1em; }
+            .sec-label { font-size:11px; letter-spacing:.14em; }
+            .about-body p, .contact-info p, .glovo-sub { font-size:16px; }
+            .stat-num { font-size:30px; }
+            .stat-lbl { font-size:10.5px; letter-spacing:.05em; }
+            .menu-card-body h3 { font-size:18px; }
+            .menu-card-body p { font-size:13.5px; line-height:1.5; }
+            .menu-price { font-size:14px; }
+            .drink-feature-label, .postre-eyebrow { font-size:11px; letter-spacing:.12em; }
+            .postre-desc { font-size:15px; }
+            .review-body { font-size:15px; }
+            .footer-copy { font-size:12.5px; }
+        }
     </style>
 
     <!-- Schema JSON-LD -->
@@ -773,10 +843,10 @@
             <a href="#contacto" class="btn-ghost">Book a table</a>
             <a href="https://glovoapp.com/es/es/tenerife-santa-cruz-la-laguna/stores/salon-tenerife-tenerife" target="_blank" rel="noopener noreferrer" class="btn-glovo">
                 <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.012 0C7.847 0 4.459 3.388 4.459 7.553c0 1.576.494 3.106 1.412 4.4l.211.281 3.93 5.555s.47.775 1.529.775h.941c1.036 0 1.53-.775 1.53-.775l3.93-5.555.187-.28a7.43 7.43 0 0 0 1.412-4.401C19.564 3.388 16.176 0 12.011 0Zm0 3.693a3.837 3.837 0 0 1 3.836 3.836c0 .824-.26 1.578-.73 2.237l-.212.28-2.894 4.095-2.895-4.07-.21-.305a3.848 3.848 0 0 1-.731-2.237 3.837 3.837 0 0 1 3.836-3.836zm-2.117 18.26c0 1.106.893 2.023 2.07 2.047 1.223 0 2.117-.917 2.117-2.059 0-1.14-.894-2.058-2.094-2.058-1.2 0-2.093.917-2.093 2.07z"/></svg>
+            <span>Order on Glovo</span>
             </a>
         </div>
     </div>
-    <div class="hero-scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div>
 </section>
 
 <!-- ══ MARQUEE ═══════════════════════════════════════════════ -->
