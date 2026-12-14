@@ -70,10 +70,10 @@
         #navbar.scrolled { background:rgba(10,7,4,.58); backdrop-filter:blur(28px) saturate(160%); -webkit-backdrop-filter:blur(28px) saturate(160%); padding:14px 64px; border-bottom:1px solid rgba(196,146,50,.12); box-shadow:0 2px 32px rgba(0,0,0,.28); }
         .nav-logo { display:flex; align-items:center; gap:12px; font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:300; letter-spacing:.4em; text-transform:uppercase; color:var(--text); text-decoration:none; cursor:pointer; user-select:none; }
         .nav-logo em { font-style:normal; color:var(--gold); }
-        .nav-logo-icon { flex-shrink:0; transition:transform .5s ease; width:48px; height:auto; display:block; }
+        .nav-logo-icon { flex-shrink:0; transition:transform .5s ease; width:30px; height:auto; display:block; }
         .nav-logo:hover .nav-logo-icon { transform:rotate(15deg); }
         .hero-logo-wrap { display:flex; justify-content:center; margin-bottom:28px; filter:drop-shadow(0 0 32px rgba(201,146,28,.35)); }
-        .hero-logo-wrap img { width:290px; max-width:65vw; height:auto; display:block; }
+        .hero-logo-wrap img { width:168px; max-width:45vw; height:auto; display:block; }
         .footer-logo { display:flex; align-items:center; gap:10px; font-family:'Cormorant Garamond',serif; font-size:18px; font-weight:300; letter-spacing:.4em; text-transform:uppercase; }
         .footer-logo em { font-style:normal; color:var(--gold); }
         .nav-links { display:flex; gap:38px; list-style:none; }
@@ -349,7 +349,7 @@
             .nav-links.open { display:flex; flex-direction:column; position:fixed; inset:0; background:rgba(10,7,4,.88); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); align-items:center; justify-content:center; gap:36px; z-index:999; }
             .nav-links.open a { font-size:16px; }
             .nav-logo { font-size:17px; letter-spacing:.25em; }
-            .hero-logo-wrap img { width:220px; }
+            .hero-logo-wrap img { width:140px; }
             .hero-eyebrow { font-size:9px; letter-spacing:.35em; margin-bottom:18px; }
             .hero-ring-1 { width:280px; height:280px; }
             .hero-ring-2 { width:180px; height:180px; }
@@ -401,7 +401,7 @@
             .sec { padding:56px 16px; }
             .nav-logo { font-size:15px; letter-spacing:.15em; }
             .hero-content { padding:0 16px; }
-            .hero-logo-wrap img { width:160px; }
+            .hero-logo-wrap img { width:104px; }
             .hero-eyebrow { font-size:8px; letter-spacing:.25em; margin-bottom:14px; }
             .hero-tagline { font-size:14px; margin-bottom:32px; line-height:1.7; }
             .btn-primary, .btn-ghost { max-width:100%; padding:14px 20px; font-size:10px; letter-spacing:.2em; }
@@ -657,7 +657,7 @@
             #navbar, #navbar.scrolled { padding-left:16px; padding-right:16px; }
             .nav-logo-sub { display:none; }
             .nav-logo { gap:8px; letter-spacing:.14em; }
-            .nav-logo-icon { width:40px; }
+            .nav-logo-icon { width:26px; }
             .nav-lang { padding:0 3px 0 9px; gap:1px; }
             .nav-lang svg { width:15px; height:15px; margin-right:2px; }
             .nav-lang a { min-width:31px; padding:0 5px; }
@@ -869,7 +869,7 @@
 <!-- ══ NAV ══════════════════════════════════════════════════ -->
 <nav id="navbar">
     <a href="#inicio" class="nav-logo" id="navLogo">
-        <picture><source srcset="assets/logo-salom.webp" type="image/webp"><img class="nav-logo-icon" src="assets/logo-salom.png?v=4" alt="" aria-hidden="true" width="600" height="400"></picture>
+        <picture><source srcset="assets/africa-verde-30.avif 30w, assets/africa-verde-60.avif 60w" sizes="(max-width:900px) 26px, 30px" type="image/avif"><source srcset="assets/africa-verde-30.webp 30w, assets/africa-verde-60.webp 60w" sizes="(max-width:900px) 26px, 30px" type="image/webp"><img class="nav-logo-icon" src="assets/africa-verde-60.png" alt="" aria-hidden="true" width="60" height="58"></picture>
         <span class="nav-logo-txt">SALOMN</span> <span class="nav-logo-sub"><em>✦</em> TENERIFE</span>
     </a>
     <ul class="nav-links" id="navLinks">
@@ -892,7 +892,7 @@
     <div class="hero-ring hero-ring-2"></div>
     <div class="hero-content">
         <div class="hero-logo-wrap">
-            <picture><source srcset="assets/logo-salom.webp" type="image/webp"><img src="assets/logo-salom.png?v=4" alt="logo SALOMN TENERIFE" width="600" height="400" fetchpriority="high"></picture>
+            <picture><source srcset="assets/logo-sello-168.avif 168w, assets/logo-sello-208.avif 208w, assets/logo-sello-336.avif 336w" sizes="(max-width:540px) 104px, (max-width:900px) 140px, 168px" type="image/avif"><source srcset="assets/logo-sello-168.webp 168w, assets/logo-sello-208.webp 208w, assets/logo-sello-336.webp 336w" sizes="(max-width:540px) 104px, (max-width:900px) 140px, 168px" type="image/webp"><img src="assets/logo-sello-336.png" alt="logo SALOMN TENERIFE" width="336" height="336" fetchpriority="high"></picture>
         </div>
         <div class="status-badge" id="statusBadge">
             <span class="status-dot" id="statusDot"></span>
