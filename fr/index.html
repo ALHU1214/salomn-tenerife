@@ -568,23 +568,63 @@
         .ck-text, .ck-group-txt p { color:rgba(242,234,216,.8); }
 
         /* botones: letra más grande, esquinas suaves (como el de Glovo y los de cookies) y más fáciles de pulsar */
-        .btn-primary, .btn-ghost, .btn-glovo { min-height:52px; padding:0 30px; border-radius:10px; font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; justify-content:center; transition:background .3s, border-color .3s, color .3s, transform .2s, box-shadow .3s; }
+        .btn-primary, .btn-ghost { min-height:52px; padding:0 30px; border-radius:10px; font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; justify-content:center; transition:background .3s, border-color .3s, color .3s, transform .2s, box-shadow .3s; }
         .btn-primary { box-shadow:0 6px 22px rgba(196,82,42,.35); }
         .btn-primary:hover { transform:translateY(-1px); box-shadow:0 10px 28px rgba(196,82,42,.45); }
         .btn-ghost { background:rgba(12,9,5,.45); border-color:rgba(242,234,216,.55); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
         .btn-ghost:hover { background:rgba(12,9,5,.6); }
-        .btn-glovo { width:auto; height:auto; gap:10px; color:var(--glovo-dk); text-decoration:none; }
-        .btn-glovo:hover { transform:translateY(-1px); }
-        .btn-glovo svg { width:20px; height:20px; }
         .btn-primary:focus-visible, .btn-ghost:focus-visible, .btn-glovo:focus-visible, .btn-glovo-big:focus-visible { outline:2px solid var(--gold-lt); outline-offset:3px; }
         .btn-glovo-big span { font-size:13px; letter-spacing:.14em; }
 
-        /* selector de idioma, con el mismo filete dorado que los iconos de contacto */
-        .nav-lang { display:flex; align-items:center; gap:2px; border:1px solid rgba(201,146,28,.35); border-radius:999px; padding:3px; }
-        .nav-links .nav-lang a { padding:6px 11px; border-radius:999px; font-size:11.5px; letter-spacing:.1em; color:rgba(242,234,216,.72); }
-        .nav-links .nav-lang a:hover { color:var(--gold-lt); }
-        .nav-links .nav-lang a[aria-current="true"] { background:rgba(201,146,28,.2); color:var(--gold-lt); }
-        .nav-links { align-items:center; }
+        /* ══ CABECERA: BOTONES MÁS CLAROS E IDIOMA SIEMPRE A LA VISTA (15-dic-2026) ══
+           Álvaro: «que sea más intuitivo cambiar de idioma, no que esté tan escondido». En el móvil estaba
+           dentro del menú de tres rayas: ahora se ve siempre, al lado. */
+        #navbar { justify-content:flex-start; }
+        /* el fondo al bajar va en una capa aparte: el desenfoque en la propia cabecera encogía el menú del móvil */
+        #navbar.scrolled { background:none; -webkit-backdrop-filter:none; backdrop-filter:none; border-bottom:0; box-shadow:none; }
+        #navbar::before { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:0; transition:opacity .45s ease;
+            background:rgba(10,7,4,.62); -webkit-backdrop-filter:blur(28px) saturate(160%); backdrop-filter:blur(28px) saturate(160%);
+            border-bottom:1px solid rgba(196,146,50,.12); box-shadow:0 2px 32px rgba(0,0,0,.28); }
+        #navbar.scrolled::before { opacity:1; }
+        .nav-logo-sub { display:inline-flex; align-items:center; gap:inherit; }
+
+        .nav-links { margin-left:auto; align-items:center; gap:34px; }
+        .nav-links a { position:relative; display:inline-flex; align-items:center; min-height:42px; }
+        /* subrayado dorado al pasar el ratón y en la sección en la que estás */
+        .nav-links a:not(.nav-cta)::after { content:''; position:absolute; left:0; right:.16em; bottom:6px; height:2px; border-radius:2px; background:var(--gold); transform:scaleX(0); transform-origin:left; transition:transform .35s cubic-bezier(.2,.7,.2,1); }
+        .nav-links a:not(.nav-cta):hover::after, .nav-links a.activo::after { transform:scaleX(1); }
+        .nav-links a.activo { color:var(--gold-lt); }
+        .nav-links .nav-cta { padding:0 22px; border-radius:10px; background:var(--primary); color:var(--text); box-shadow:0 4px 16px rgba(196,82,42,.3); transition:background .3s, transform .2s, box-shadow .3s; }
+        .nav-links .nav-cta:hover { background:var(--primary-lt); color:var(--text); transform:translateY(-1px); box-shadow:0 8px 22px rgba(196,82,42,.4); }
+
+        /* idioma: globo + ES EN FR, con el elegido relleno en dorado */
+        .nav-lang { display:flex; align-items:center; gap:2px; margin-left:28px; height:42px; padding:0 4px 0 11px; border:1px solid rgba(201,146,28,.45); border-radius:999px; background:rgba(12,9,5,.4); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+        .nav-lang svg { width:16px; height:16px; color:var(--gold-lt); flex-shrink:0; margin-right:3px; }
+        .nav-lang a { display:inline-flex; align-items:center; justify-content:center; min-width:36px; height:32px; padding:0 7px; border-radius:999px; font-size:12.5px; font-weight:700; letter-spacing:.08em; color:rgba(242,234,216,.8); text-decoration:none; transition:background .25s, color .25s; }
+        .nav-lang a:hover { color:var(--gold-lt); background:rgba(201,146,28,.14); }
+        .nav-lang a[aria-current="true"] { background:var(--gold); color:#1A1208; }
+        .nav-links a:focus-visible, .nav-lang a:focus-visible, .nav-toggle:focus-visible, .lang-hint a:focus-visible, .lang-hint button:focus-visible { outline:2px solid var(--gold-lt); outline-offset:3px; }
+
+        /* aviso «esta web también está en inglés/francés/español», según el idioma del navegador */
+        .lang-hint { position:absolute; top:84px; right:64px; z-index:900; display:flex; align-items:center; gap:10px; max-width:calc(100% - 32px); padding:6px 6px 6px 14px; border:1px solid rgba(201,146,28,.45); border-radius:12px; background:rgba(23,16,8,.94); box-shadow:0 12px 32px rgba(0,0,0,.45); color:var(--text); font-family:'Lato',sans-serif; font-size:14.5px; line-height:1.35; opacity:0; transform:translateY(-6px); transition:opacity .45s ease, transform .45s ease; }
+        .lang-hint.on { opacity:1; transform:none; }
+        .lang-hint svg { width:18px; height:18px; color:var(--gold-lt); flex-shrink:0; }
+        .lang-hint a { color:var(--gold-lt); font-weight:700; text-decoration:none; white-space:nowrap; padding:8px 4px; }
+        .lang-hint a:hover { text-decoration:underline; text-underline-offset:3px; }
+        .lang-hint button { flex-shrink:0; width:36px; height:36px; border:0; border-radius:8px; background:none; color:rgba(242,234,216,.75); font-size:22px; line-height:1; cursor:pointer; }
+        .lang-hint button:hover { background:rgba(242,234,216,.08); color:var(--text); }
+        html.menu-abierto, html.menu-abierto body { overflow:hidden; }
+
+        @media (min-width:901px) and (max-width:1180px) {
+            #navbar { padding-left:40px; padding-right:40px; }
+            #navbar.scrolled { padding-left:40px; padding-right:40px; }
+            .nav-logo { letter-spacing:.28em; }
+            .nav-links { gap:26px; }
+            .nav-lang { margin-left:20px; }
+            .lang-hint { right:40px; }
+        }
+        @media (min-width:901px) and (max-width:1060px) { .nav-logo-sub { display:none; } }
+        @media (max-width:350px) { .nav-logo-txt { display:none; } }   /* móviles muy estrechos: solo el escudo */
 
         /* «Nuestra historia»: fuera el panal; motivos de tela africana (bogolan) dibujados en dorado */
         #nosotros::before {
@@ -596,13 +636,36 @@
         }
 
         @media (max-width:900px) {
-            .btn-primary, .btn-ghost, .btn-glovo { width:100%; max-width:300px; }
-            .nav-links.open a { font-size:16px; }
-            .nav-links.open .nav-lang a { font-size:14px; padding:9px 16px; }
+            .btn-primary, .btn-ghost { width:100%; max-width:300px; }
+            /* móvil: idioma y botón del menú siempre a la vista, por encima del menú abierto */
+            .nav-logo, .nav-lang, .nav-toggle { position:relative; z-index:2; }
+            .nav-lang { margin-left:auto; height:40px; padding:0 3px 0 10px; }
+            .nav-lang a { min-width:34px; height:32px; padding:0 6px; font-size:12.5px; }
+            .nav-toggle { margin-left:10px; width:42px; height:42px; flex-shrink:0; align-items:center; justify-content:center; gap:5px; padding:0; border:1px solid rgba(201,146,28,.45); border-radius:50%; background:rgba(12,9,5,.4); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+            .nav-toggle span { width:18px; height:2px; border-radius:2px; }
+            .nav-toggle.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+            .nav-toggle.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+            /* menú abierto: letra grande de revista y «Reservar» como botón */
+            .nav-links.open { z-index:1; gap:18px; background:rgba(10,7,4,.94); }
+            .nav-links.open a:not(.nav-cta) { font-family:'Cormorant Garamond',serif; font-size:38px; font-weight:500; letter-spacing:.01em; text-transform:none; color:var(--text); min-height:56px; }
+            .nav-links.open a:not(.nav-cta)::after { bottom:4px; right:0; }
+            .nav-links.open a.activo { color:var(--gold-lt); }
+            .nav-links.open .nav-cta { margin-top:18px; min-height:54px; padding:0 44px; font-size:14px; letter-spacing:.14em; }
+            .lang-hint { top:74px; left:16px; right:16px; }
         }
         @media (max-width:540px) {
+            #navbar, #navbar.scrolled { padding-left:16px; padding-right:16px; }
+            .nav-logo-sub { display:none; }
+            .nav-logo { gap:8px; letter-spacing:.14em; }
+            .nav-logo-icon { width:40px; }
+            .nav-lang { padding:0 3px 0 9px; gap:1px; }
+            .nav-lang svg { width:15px; height:15px; margin-right:2px; }
+            .nav-lang a { min-width:31px; padding:0 5px; }
+            .nav-toggle { margin-left:8px; width:40px; height:40px; }
+            .lang-hint { font-size:14px; padding-left:12px; }
+            .lang-hint span { flex:1; min-width:0; }
             .hero-eyebrow { font-size:11px; letter-spacing:.14em; }
-            .btn-primary, .btn-ghost, .btn-glovo { max-width:100%; padding:0 20px; font-size:12.5px; letter-spacing:.1em; }
+            .btn-primary, .btn-ghost { max-width:100%; padding:0 20px; font-size:12.5px; letter-spacing:.1em; }
             .sec-label { font-size:11px; letter-spacing:.14em; }
             .about-body p, .contact-info p, .glovo-sub { font-size:16px; }
             .stat-num { font-size:30px; }
@@ -807,15 +870,15 @@
 <nav id="navbar">
     <a href="#inicio" class="nav-logo" id="navLogo">
         <picture><source srcset="/assets/logo-salom.webp" type="image/webp"><img class="nav-logo-icon" src="/assets/logo-salom.png?v=4" alt="" aria-hidden="true" width="600" height="400"></picture>
-        SALOMN <em>✦</em> TENERIFE
+        <span class="nav-logo-txt">SALOMN</span> <span class="nav-logo-sub"><em>✦</em> TENERIFE</span>
     </a>
     <ul class="nav-links" id="navLinks">
         <li><a href="#nosotros" onclick="closeNav()">Qui sommes-nous</a></li>
         <li><a href="#carta"    onclick="closeNav()">Carte</a></li>
-        <li><a href="#contacto" onclick="closeNav()">Réserver</a></li>
-        <li class="nav-lang"><a href="/" hreflang="es" lang="es" title="Español">ES</a><a href="/en/" hreflang="en" lang="en" title="English">EN</a><a href="/fr/" hreflang="fr" lang="fr" title="Français" aria-current="true">FR</a></li>
+        <li><a href="#contacto" class="nav-cta" onclick="closeNav()">Réserver</a></li>
     </ul>
-    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu">
+    <div class="nav-lang" role="group" aria-label="Langue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></svg><a href="/" hreflang="es" lang="es" title="Español">ES</a><a href="/en/" hreflang="en" lang="en" title="English">EN</a><a href="/fr/" hreflang="fr" lang="fr" title="Français" aria-current="true">FR</a></div>
+    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
     </button>
 </nav>
@@ -841,9 +904,8 @@
         <div class="hero-actions">
             <a href="#carta" class="btn-primary">Voir la carte &nbsp;→</a>
             <a href="#contacto" class="btn-ghost">Réserver une table</a>
-            <a href="https://glovoapp.com/es/es/tenerife-santa-cruz-la-laguna/stores/salon-tenerife-tenerife" target="_blank" rel="noopener noreferrer" class="btn-glovo">
+            <a href="https://glovoapp.com/es/es/tenerife-santa-cruz-la-laguna/stores/salon-tenerife-tenerife" target="_blank" rel="noopener noreferrer" class="btn-glovo" aria-label="Commander sur Glovo">
                 <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.012 0C7.847 0 4.459 3.388 4.459 7.553c0 1.576.494 3.106 1.412 4.4l.211.281 3.93 5.555s.47.775 1.529.775h.941c1.036 0 1.53-.775 1.53-.775l3.93-5.555.187-.28a7.43 7.43 0 0 0 1.412-4.401C19.564 3.388 16.176 0 12.011 0Zm0 3.693a3.837 3.837 0 0 1 3.836 3.836c0 .824-.26 1.578-.73 2.237l-.212.28-2.894 4.095-2.895-4.07-.21-.305a3.848 3.848 0 0 1-.731-2.237 3.837 3.837 0 0 1 3.836-3.836zm-2.117 18.26c0 1.106.893 2.023 2.07 2.047 1.223 0 2.117-.917 2.117-2.059 0-1.14-.894-2.058-2.094-2.058-1.2 0-2.093.917-2.093 2.07z"/></svg>
-            <span>Commander sur Glovo</span>
             </a>
         </div>
     </div>
@@ -1198,8 +1260,17 @@
     const toggle = document.getElementById('navToggle');
     const links  = document.getElementById('navLinks');
     window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 40); }, { passive: true });
-    toggle.addEventListener('click', () => { links.classList.toggle('open'); toggle.classList.toggle('open'); });
-    window.closeNav = function () { links.classList.remove('open'); toggle.classList.remove('open'); };
+    function ponerMenu(abierto) {
+        links.classList.toggle('open', abierto);
+        toggle.classList.toggle('open', abierto);
+        toggle.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+        document.documentElement.classList.toggle('menu-abierto', abierto);
+    }
+    toggle.addEventListener('click', () => ponerMenu(!links.classList.contains('open')));
+    window.closeNav = function () { ponerMenu(false); };
+    document.getElementById('navLogo').addEventListener('click', () => ponerMenu(false));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && links.classList.contains('open')) { ponerMenu(false); toggle.focus(); } });
+    window.matchMedia('(min-width:901px)').addEventListener('change', (e) => { if (e.matches) ponerMenu(false); });
 
     /* ── REVEAL ── */
     const io = new IntersectionObserver((entries) => {
@@ -1509,6 +1580,71 @@
         document.body.classList.toggle('pie-visible', entradas[0].isIntersecting);
     }, { rootMargin: '0px 0px -40px 0px', threshold: 0 });
     obs.observe(pie);
+})();
+</script>
+
+<script>
+/* Cabecera (15-dic-2026): marca la sección en la que estás y ayuda a cambiar de idioma.
+   - Al cambiar de idioma se sigue en la misma sección (si estabas en la carta, abres la carta en inglés).
+   - Si el navegador está en otro idioma de los que tiene la web, sugiere cambiar una vez (no redirige solo:
+     Google lo desaconseja). La elección se recuerda en salom_idioma_v1 (está en la política de cookies). */
+(function () {
+    var RUTAS = { es: '/', en: '/en/', fr: '/fr/' };
+    var pagina = document.documentElement.lang;
+    var enlaces = {};
+    var actual = null;
+    document.querySelectorAll('#navLinks a[href^="#"]').forEach(function (a) { enlaces[a.getAttribute('href').slice(1)] = a; });
+    function marcar(id) {
+        actual = id;
+        Object.keys(enlaces).forEach(function (k) { enlaces[k].classList.toggle('activo', k === id); });
+    }
+    if ('IntersectionObserver' in window) {
+        var espia = new IntersectionObserver(function (entradas) {
+            entradas.forEach(function (e) {
+                if (e.isIntersecting) marcar(e.target.id);
+                else if (actual === e.target.id) marcar(null);
+            });
+        }, { rootMargin: '-45% 0px -54% 0px' });
+        document.querySelectorAll('section[id]').forEach(function (s) { espia.observe(s); });
+    }
+
+    function guardar(l) { try { localStorage.setItem('salom_idioma_v1', l); } catch (e) {} }
+    function destino(l) { return RUTAS[l] + (actual && actual !== 'inicio' ? '#' + actual : ''); }
+    document.querySelectorAll('.nav-lang a[hreflang]').forEach(function (a) {
+        a.addEventListener('click', function () {
+            var l = a.getAttribute('hreflang');
+            guardar(l);
+            if (l !== pagina) a.setAttribute('href', destino(l));
+        });
+    });
+
+    var elegido = null;
+    try { elegido = localStorage.getItem('salom_idioma_v1'); } catch (e) {}
+    var delNavegador = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''])
+        .map(function (l) { return String(l).slice(0, 2).toLowerCase(); })
+        .filter(function (l) { return RUTAS[l]; })[0];
+    var sugerido = RUTAS[elegido] ? elegido : delNavegador;
+    var TXT = {
+        es: ['Esta web también está en español', 'Ver en español', 'Cerrar'],
+        en: ['This website is also in English', 'View in English', 'Close'],
+        fr: ['Ce site existe aussi en français', 'Voir en français', 'Fermer']
+    };
+    if (!sugerido || sugerido === pagina || !TXT[sugerido]) return;
+    var aviso = document.createElement('div');
+    aviso.className = 'lang-hint';
+    aviso.lang = sugerido;
+    aviso.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></svg>'
+        + '<span>' + TXT[sugerido][0] + '</span>'
+        + '<a href="' + RUTAS[sugerido] + '" hreflang="' + sugerido + '">' + TXT[sugerido][1] + ' &rarr;</a>'
+        + '<button type="button" aria-label="' + TXT[sugerido][2] + '">&times;</button>';
+    aviso.querySelector('a').addEventListener('click', function () { guardar(sugerido); this.setAttribute('href', destino(sugerido)); });
+    aviso.querySelector('button').addEventListener('click', function () {
+        guardar(pagina);
+        aviso.classList.remove('on');
+        setTimeout(function () { aviso.remove(); }, 450);
+    });
+    document.body.appendChild(aviso);
+    setTimeout(function () { aviso.classList.add('on'); }, 700);
 })();
 </script>
 
