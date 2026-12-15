@@ -2,6 +2,23 @@
 <html lang="es">
 <head>
     <script>if(location.hostname==='alhu1214.github.io'){location.replace('https://salomtenerife.com/');}</script>
+    <script>
+    /* Idioma automático (15-dic-2026, lo pidió Álvaro): si el móvil o el ordenador está en español, inglés o francés,
+       se abre esa versión, en la misma sección (el QR de la carta abre la carta en inglés en un móvil inglés).
+       - Si la persona eligió idioma con el selector, manda su elección (salom_idioma_v1) y no se la cambia.
+       - Solo cuenta el idioma principal del dispositivo: uno en alemán se queda en la página que abrió.
+       - A Google y demás buscadores no se les redirige: si no, la versión española podría salir de Google. */
+    (function () {
+        var RUTAS = { es: '/', en: '/en/', fr: '/fr/' };
+        if (/bot|crawl|spider|slurp|lighthouse|preview|headless/i.test(navigator.userAgent)) return;
+        var pagina = document.documentElement.lang, elegido = null;
+        try { elegido = localStorage.getItem('salom_idioma_v1'); } catch (e) {}
+        var quiere = RUTAS[elegido] ? elegido
+            : String((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase();
+        if (!RUTAS[quiere] || quiere === pagina) return;
+        location.replace(RUTAS[quiere] + location.search + location.hash);
+    })();
+    </script>
     <!-- Google Analytics (G-MBKHQ4TMSW) NO se carga aquí.
          Se activa únicamente tras el consentimiento explícito del usuario (RGPD art. 6 / LSSI-CE art. 22.2).
          Ver el bloque "AVISO DE COOKIES" al final del <body>. -->
@@ -604,16 +621,8 @@
         .nav-lang a { display:inline-flex; align-items:center; justify-content:center; min-width:36px; height:32px; padding:0 7px; border-radius:999px; font-size:12.5px; font-weight:700; letter-spacing:.08em; color:rgba(242,234,216,.8); text-decoration:none; transition:background .25s, color .25s; }
         .nav-lang a:hover { color:var(--gold-lt); background:rgba(201,146,28,.14); }
         .nav-lang a[aria-current="true"] { background:var(--gold); color:#1A1208; }
-        .nav-links a:focus-visible, .nav-lang a:focus-visible, .nav-toggle:focus-visible, .lang-hint a:focus-visible, .lang-hint button:focus-visible { outline:2px solid var(--gold-lt); outline-offset:3px; }
+        .nav-links a:focus-visible, .nav-lang a:focus-visible, .nav-toggle:focus-visible { outline:2px solid var(--gold-lt); outline-offset:3px; }
 
-        /* aviso «esta web también está en inglés/francés/español», según el idioma del navegador */
-        .lang-hint { position:absolute; top:84px; right:64px; z-index:900; display:flex; align-items:center; gap:10px; max-width:calc(100% - 32px); padding:6px 6px 6px 14px; border:1px solid rgba(201,146,28,.45); border-radius:12px; background:rgba(23,16,8,.94); box-shadow:0 12px 32px rgba(0,0,0,.45); color:var(--text); font-family:'Lato',sans-serif; font-size:14.5px; line-height:1.35; opacity:0; transform:translateY(-6px); transition:opacity .45s ease, transform .45s ease; }
-        .lang-hint.on { opacity:1; transform:none; }
-        .lang-hint svg { width:18px; height:18px; color:var(--gold-lt); flex-shrink:0; }
-        .lang-hint a { color:var(--gold-lt); font-weight:700; text-decoration:none; white-space:nowrap; padding:8px 4px; }
-        .lang-hint a:hover { text-decoration:underline; text-underline-offset:3px; }
-        .lang-hint button { flex-shrink:0; width:36px; height:36px; border:0; border-radius:8px; background:none; color:rgba(242,234,216,.75); font-size:22px; line-height:1; cursor:pointer; }
-        .lang-hint button:hover { background:rgba(242,234,216,.08); color:var(--text); }
         html.menu-abierto, html.menu-abierto body { overflow:hidden; }
 
         @media (min-width:901px) and (max-width:1180px) {
@@ -622,7 +631,6 @@
             .nav-logo { letter-spacing:.28em; }
             .nav-links { gap:26px; }
             .nav-lang { margin-left:20px; }
-            .lang-hint { right:40px; }
         }
         @media (min-width:901px) and (max-width:1060px) { .nav-logo-sub { display:none; } }
         @media (max-width:350px) { .nav-logo-txt { display:none; } }   /* móviles muy estrechos: solo el escudo */
@@ -652,7 +660,6 @@
             .nav-links.open a:not(.nav-cta)::after { bottom:4px; right:0; }
             .nav-links.open a.activo { color:var(--gold-lt); }
             .nav-links.open .nav-cta { margin-top:18px; min-height:54px; padding:0 44px; font-size:14px; letter-spacing:.14em; }
-            .lang-hint { top:74px; left:16px; right:16px; }
         }
         @media (max-width:540px) {
             #navbar, #navbar.scrolled { padding-left:16px; padding-right:16px; }
@@ -663,8 +670,6 @@
             .nav-lang svg { width:15px; height:15px; margin-right:2px; }
             .nav-lang a { min-width:31px; padding:0 5px; }
             .nav-toggle { margin-left:8px; width:40px; height:40px; }
-            .lang-hint { font-size:14px; padding-left:12px; }
-            .lang-hint span { flex:1; min-width:0; }
             .hero-eyebrow { font-size:11px; letter-spacing:.14em; }
             .btn-primary, .btn-ghost { max-width:100%; padding:0 20px; font-size:12.5px; letter-spacing:.1em; }
             .sec-label { font-size:11px; letter-spacing:.14em; }
@@ -1647,8 +1652,8 @@
 <script>
 /* Cabecera (15-dic-2026): marca la sección en la que estás y ayuda a cambiar de idioma.
    - Al cambiar de idioma se sigue en la misma sección (si estabas en la carta, abres la carta en inglés).
-   - Si el navegador está en otro idioma de los que tiene la web, sugiere cambiar una vez (no redirige solo:
-     Google lo desaconseja). La elección se recuerda en salom_idioma_v1 (está en la política de cookies). */
+   - La elección se recuerda en salom_idioma_v1 (está en la política de cookies); el idioma automático al
+     entrar está al principio del <head>. */
 (function () {
     var RUTAS = { es: '/', en: '/en/', fr: '/fr/' };
     var pagina = document.documentElement.lang;
@@ -1679,33 +1684,6 @@
         });
     });
 
-    var elegido = null;
-    try { elegido = localStorage.getItem('salom_idioma_v1'); } catch (e) {}
-    var delNavegador = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''])
-        .map(function (l) { return String(l).slice(0, 2).toLowerCase(); })
-        .filter(function (l) { return RUTAS[l]; })[0];
-    var sugerido = RUTAS[elegido] ? elegido : delNavegador;
-    var TXT = {
-        es: ['Esta web también está en español', 'Ver en español', 'Cerrar'],
-        en: ['This website is also in English', 'View in English', 'Close'],
-        fr: ['Ce site existe aussi en français', 'Voir en français', 'Fermer']
-    };
-    if (!sugerido || sugerido === pagina || !TXT[sugerido]) return;
-    var aviso = document.createElement('div');
-    aviso.className = 'lang-hint';
-    aviso.lang = sugerido;
-    aviso.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></svg>'
-        + '<span>' + TXT[sugerido][0] + '</span>'
-        + '<a href="' + RUTAS[sugerido] + '" hreflang="' + sugerido + '">' + TXT[sugerido][1] + ' &rarr;</a>'
-        + '<button type="button" aria-label="' + TXT[sugerido][2] + '">&times;</button>';
-    aviso.querySelector('a').addEventListener('click', function () { guardar(sugerido); this.setAttribute('href', destino(sugerido)); });
-    aviso.querySelector('button').addEventListener('click', function () {
-        guardar(pagina);
-        aviso.classList.remove('on');
-        setTimeout(function () { aviso.remove(); }, 450);
-    });
-    document.body.appendChild(aviso);
-    setTimeout(function () { aviso.classList.add('on'); }, 700);
 })();
 </script>
 
