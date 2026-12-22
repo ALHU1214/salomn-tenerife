@@ -41,7 +41,7 @@
     <meta property="og:type"        content="restaurant">
     <meta property="og:title"       content="SALOMN TENERIFE | Restaurante Africano en Santa Cruz de Tenerife">
     <meta property="og:description" content="Cocina africana tradicional en Santa Cruz de Tenerife. Thieboudienne, Maafé, Yassa y mucho más. Precio único 10,60€ por plato. Abiertos todos los días de 12:45 a 21:30.">
-    <meta property="og:image"       content="https://salomtenerife.com/assets/og-salomn.jpg">
+    <meta property="og:image"       content="https://salomtenerife.com/assets/og-salomn-2.jpg">
     <meta property="og:image:width"  content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt"    content="Thiebou Yapp, arroz con carne al estilo senegalés, de SALOMN TENERIFE — Cocina africana en Santa Cruz">
@@ -53,7 +53,7 @@
     <meta name="twitter:card"        content="summary_large_image">
     <meta name="twitter:title"       content="SALOMN TENERIFE | Restaurante Africano en Santa Cruz de Tenerife">
     <meta name="twitter:description" content="Cocina africana tradicional en Santa Cruz de Tenerife. Thieboudienne, Maafé, Yassa y mucho más.">
-    <meta name="twitter:image"       content="https://salomtenerife.com/assets/og-salomn.jpg">
+    <meta name="twitter:image"       content="https://salomtenerife.com/assets/og-salomn-2.jpg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -213,6 +213,13 @@
         .drink-feature-img img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s ease; }
         .drink-feature:hover .drink-feature-img img { transform:scale(1.04); }
         .drink-feature-body { background:var(--surface); padding:24px 32px; display:flex; flex-direction:column; justify-content:flex-start; padding-top:28px; }
+        /* Fuera del móvil, la bebida entera: las fotos son verticales (3:4) y a lo ancho salían ampliadas */
+        @media (min-width:541px) {
+            .drink-feature { background:var(--surface); }
+            .drink-feature-img img { aspect-ratio:3/4; height:auto; min-height:100%; }
+            .drink-feature-body { justify-content:center; }
+            .drink-feature .drink-feature-desc { margin-bottom:0; }
+        }
         .drink-feature-label { font-size:9px; letter-spacing:.4em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; display:flex; align-items:center; gap:10px; }
         .drink-feature-label::before { content:''; width:16px; height:1px; background:var(--gold); flex-shrink:0; }
         .drink-feature-name { font-family:'Cormorant Garamond',serif; font-size:clamp(26px,3vw,38px); font-weight:300; line-height:1; margin-bottom:8px; }
@@ -385,9 +392,8 @@
             .menu-grid { grid-template-columns:1fr 1fr; }
             .dessert-strip { padding:28px 24px; gap:24px; flex-direction:column; align-items:flex-start; }
             .dessert-strip-cta { border-left:none; border-top:1px solid var(--border); padding-left:0; padding-top:24px; flex-direction:row; width:100%; }
-            .drinks-editorial { grid-template-columns:1fr; }
+            .drinks-editorial { grid-template-columns:1fr 1fr; }
             .drink-feature { grid-template-columns:1fr; min-height:auto; }
-            .drink-feature-img { min-height:220px; }
             .drink-feature--reverse .drink-feature-img { order:0; }
             .drink-feature--reverse .drink-feature-body { order:1; }
             .drink-feature-body { padding:24px; }
@@ -439,6 +445,7 @@
             .postre-block-body { padding:20px 20px; }
             .postre-eyebrow { font-size:8px; }
             .postre-desc { font-size:12px; }
+            .drinks-editorial { grid-template-columns:1fr; }
             .drink-feature { grid-template-columns:90px 1fr; min-height:0; }
             .drink-feature--reverse .drink-feature-img { order:0; }
             .drink-feature--reverse .drink-feature-body { order:1; }
@@ -1082,7 +1089,7 @@
 
     <div class="drinks-editorial rv">
         <div class="drink-feature rv" style="transition-delay:.00s">
-            <div class="drink-feature-img"><picture><source media="(max-width:540px)" srcset="assets/carta/bissape-movil-90.avif 90w, assets/carta/bissape-movil-180.avif 180w" sizes="90px" type="image/avif"><source media="(max-width:540px)" srcset="assets/carta/bissape-movil-90.webp 90w, assets/carta/bissape-movil-180.webp 180w" sizes="90px" type="image/webp"><source srcset="assets/carta/bissape-grande-300.avif 300w, assets/carta/bissape-grande-540.avif 540w, assets/carta/bissape-grande-800.avif 800w" sizes="(max-width:900px) calc(100vw - 48px), 268px" type="image/avif"><source srcset="assets/carta/bissape-grande-300.webp 300w, assets/carta/bissape-grande-540.webp 540w, assets/carta/bissape-grande-800.webp 800w" sizes="(max-width:900px) calc(100vw - 48px), 268px" type="image/webp"><img src="assets/bissape.jpg" alt="Bisape" loading="lazy" decoding="async" width="540" height="405"></picture></div>
+            <div class="drink-feature-img"><picture><source media="(max-width:540px)" srcset="assets/carta/bissape-movil-90.avif 90w, assets/carta/bissape-movil-180.avif 180w" sizes="90px" type="image/avif"><source media="(max-width:540px)" srcset="assets/carta/bissape-movil-90.webp 90w, assets/carta/bissape-movil-180.webp 180w" sizes="90px" type="image/webp"><source srcset="assets/carta/bissape-vertical-300.avif 300w, assets/carta/bissape-vertical-540.avif 540w, assets/carta/bissape-vertical-800.avif 800w" sizes="(max-width:900px) calc(50vw - 26px), 268px" type="image/avif"><source srcset="assets/carta/bissape-vertical-300.webp 300w, assets/carta/bissape-vertical-540.webp 540w, assets/carta/bissape-vertical-800.webp 800w" sizes="(max-width:900px) calc(50vw - 26px), 268px" type="image/webp"><img src="assets/bissape.jpg" alt="Bisape" loading="lazy" decoding="async" width="540" height="720"></picture></div>
             <div class="drink-feature-body">
                 <p class="drink-feature-label">Bebida tradicional</p>
                 <h3 class="drink-feature-name">Bisape</h3>
@@ -1094,7 +1101,7 @@
             </div>
         </div>
         <div class="drink-feature drink-feature--reverse rv" style="transition-delay:.10s">
-            <div class="drink-feature-img"><picture><source media="(max-width:540px)" srcset="assets/carta/bouye-movil-90.avif 90w, assets/carta/bouye-movil-180.avif 180w" sizes="90px" type="image/avif"><source media="(max-width:540px)" srcset="assets/carta/bouye-movil-90.webp 90w, assets/carta/bouye-movil-180.webp 180w" sizes="90px" type="image/webp"><source srcset="assets/carta/bouye-grande-300.avif 300w, assets/carta/bouye-grande-540.avif 540w, assets/carta/bouye-grande-800.avif 800w" sizes="(max-width:900px) calc(100vw - 48px), 268px" type="image/avif"><source srcset="assets/carta/bouye-grande-300.webp 300w, assets/carta/bouye-grande-540.webp 540w, assets/carta/bouye-grande-800.webp 800w" sizes="(max-width:900px) calc(100vw - 48px), 268px" type="image/webp"><img src="assets/bouye.jpg" alt="Bouye" loading="lazy" decoding="async" width="540" height="405"></picture></div>
+            <div class="drink-feature-img"><picture><source media="(max-width:540px)" srcset="assets/carta/bouye-movil-90.avif 90w, assets/carta/bouye-movil-180.avif 180w" sizes="90px" type="image/avif"><source media="(max-width:540px)" srcset="assets/carta/bouye-movil-90.webp 90w, assets/carta/bouye-movil-180.webp 180w" sizes="90px" type="image/webp"><source srcset="assets/carta/bouye-vertical-300.avif 300w, assets/carta/bouye-vertical-540.avif 540w, assets/carta/bouye-vertical-800.avif 800w" sizes="(max-width:900px) calc(50vw - 26px), 268px" type="image/avif"><source srcset="assets/carta/bouye-vertical-300.webp 300w, assets/carta/bouye-vertical-540.webp 540w, assets/carta/bouye-vertical-800.webp 800w" sizes="(max-width:900px) calc(50vw - 26px), 268px" type="image/webp"><img src="assets/bouye.jpg" alt="Bouye" loading="lazy" decoding="async" width="540" height="720"></picture></div>
             <div class="drink-feature-body">
                 <p class="drink-feature-label">Bebida tradicional</p>
                 <h3 class="drink-feature-name">Bouye</h3>
