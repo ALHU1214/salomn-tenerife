@@ -35,7 +35,21 @@
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <meta name="theme-color" content="#0C0905">
     <meta name="robots" content="index, follow">
-    <link rel="preload" as="image" href="assets/hero-bg.webp" type="image/webp" fetchpriority="high">
+    <!-- FIESTAS (23-dic-2026): abre todos los días, también los festivos (lo dijo Álvaro). La portada navideña, el cartel y la línea
+         del horario desaparecen solos el 6-ene-2027 a las 22:00, hora de Canarias (en invierno es la hora UTC; en verano, una menos).
+         Para otras fiestas: cambiar FIN y los textos con la clase «solo-fiestas». Aquí mismo se adelanta la foto de portada que toca. -->
+    <script>
+    (function () {
+        var FIN = Date.parse('2027-01-06T22:00:00Z');
+        var fiestas = Date.now() < FIN, movil = matchMedia('(max-width:540px)').matches, foto = document.createElement('link');
+        if (fiestas) document.documentElement.classList.add('fiestas');
+        foto.rel = 'preload'; foto.as = 'image'; foto.fetchPriority = 'high';
+        foto.type = fiestas ? 'image/avif' : 'image/webp';
+        foto.href = fiestas ? (movil ? 'assets/navidad/portada-movil.avif' : 'assets/navidad/portada-ordenador.avif')
+                            : (movil ? 'assets/portada-movil.webp' : 'assets/hero-bg.webp');
+        document.head.appendChild(foto);
+    })();
+    </script>
 
     <!-- Open Graph -->
     <meta property="og:type"        content="restaurant">
@@ -70,15 +84,6 @@
         Promise.all(["400 100px 'Great Vibes'", "500 20px 'Cormorant Garamond'", "600 30px 'Cormorant Garamond'", "italic 500 22px 'Cormorant Garamond'", "400 16px Lato", "700 12px Lato"]
             .map(function (l) { return f.load(l); })).then(ver, ver);
         setTimeout(ver, 1500);
-    })();
-    </script>
-    <!-- AVISO DE FIESTAS (23-dic-2026): abre todos los días, también los festivos (lo dijo Álvaro).
-         Desaparece solo el 6-ene-2027 a las 22:00, hora de Canarias (en invierno es la hora UTC; en verano, una menos).
-         Para otras fiestas: cambiar FIN y los textos con la clase «solo-fiestas». -->
-    <script>
-    (function () {
-        var FIN = Date.parse('2027-01-06T22:00:00Z');
-        if (Date.now() < FIN) document.documentElement.classList.add('fiestas');
     })();
     </script>
     <style>
@@ -783,45 +788,78 @@
         .solo-fiestas { display:none; }
         html.fiestas .hero-fiestas { display:block; }
         html.fiestas .detail-body .detail-fiestas { display:block; }
-        /* cartel navideño: Álvaro, «destaca un poco más, que pasa desapercibido, y dale un toque navideño».
-           La guirnalda y las luces salen de material/guirnalda-navidad.py */
-        html.fiestas .hero-tagline { margin-bottom:44px; }
-        .hero-fiestas { position:relative; margin:0 auto 26px; max-width:460px; padding:42px 22px 20px; border-radius:10px; line-height:1.4; text-wrap:balance;
-            background:#7C1813; box-shadow:inset 0 0 0 5px #7C1813, inset 0 0 0 6px rgba(232,184,75,.75), 0 14px 38px rgba(0,0,0,.5); }
-        .hero-fiestas::before, .hero-fiestas::after { content:''; position:absolute; left:-10px; right:-10px; top:-30px; aspect-ratio:460/84; background:url('assets/guirnalda-navidad.svg') center/100% 100% no-repeat; pointer-events:none; }
-        .hero-fiestas::after { background-image:url('assets/guirnalda-luces.svg'); animation:luces 2.6s ease-in-out infinite alternate; }
-        @keyframes luces { from { opacity:.25; } to { opacity:1; } }
-        @media (prefers-reduced-motion:reduce) { .hero-fiestas::after { animation:none; opacity:.7; } }
-        .hero-fiestas strong { display:block; font-family:'Cormorant Garamond',serif; font-size:33px; font-weight:600; line-height:1.05; color:#FFF6E2; }
-        .hero-fiestas span { display:block; margin-top:8px; font-size:16px; font-weight:700; color:#F6D58A; }
+        /* PORTADA NAVIDEÑA (Álvaro: «cúrrate más la decoración navideña» y «mejora el cartel»): la misma escena de siempre, decorada.
+           Las fotos, las lucecitas que titilan y la guirnalda del cartel salen de material/portada-navidad.py */
+        html.fiestas .hero-bg { background:url('assets/navidad/portada-ordenador.webp') center / cover no-repeat; background:image-set(url('assets/navidad/portada-ordenador.avif') type('image/avif'), url('assets/navidad/portada-ordenador.webp') type('image/webp')) center / cover no-repeat; }
+        html.fiestas .hero-pattern { background:linear-gradient(to bottom, rgba(12,9,5,.72) 0%, rgba(12,9,5,.24) 16%, rgba(12,9,5,.22) 50%, rgba(12,9,5,.62) 100%); }
+        html.fiestas .hero-glow { background:radial-gradient(ellipse 46% 52% at 50% 46%, rgba(12,9,5,.5) 0%, transparent 75%); }   /* oscurece solo detrás del nombre */
+        html.fiestas .hero-luces { display:block; position:absolute; inset:0; pointer-events:none; }
+        .hero-luces::before, .hero-luces::after { content:''; position:absolute; inset:0; animation:titilar 3.4s ease-in-out infinite alternate; }
+        html.fiestas .hero-luces::before { background:url('assets/navidad/luces-ordenador-a.webp') center / cover no-repeat; background:image-set(url('assets/navidad/luces-ordenador-a.avif') type('image/avif'), url('assets/navidad/luces-ordenador-a.webp') type('image/webp')) center / cover no-repeat; }
+        html.fiestas .hero-luces::after { background:url('assets/navidad/luces-ordenador-b.webp') center / cover no-repeat; background:image-set(url('assets/navidad/luces-ordenador-b.avif') type('image/avif'), url('assets/navidad/luces-ordenador-b.webp') type('image/webp')) center / cover no-repeat; }
+        .hero-luces::after { animation-duration:4.6s; animation-delay:-3.1s; }
+        @keyframes titilar { 0% { opacity:.95; } 45% { opacity:.55; } 70% { opacity:.8; } 100% { opacity:.12; } }
+
+        html.fiestas .hero-eyebrow, html.fiestas .status-badge { text-shadow:0 0 12px rgba(12,9,5,.95), 0 0 5px rgba(12,9,5,.9), 0 1px 2px rgba(12,9,5,.9); }
+        html.fiestas .hero-eyebrow { color:var(--gold-lt); }
+
+        /* cartel: terciopelo granate con filo dorado, y encima la guirnalda de abeto con el lazo */
+        html.fiestas .hero-tagline { margin-bottom:62px; }
+        .hero-fiestas { --vuelo:16px; --sube:54px; position:relative; margin:0 auto 26px; max-width:460px; padding:58px 24px 24px; border-radius:6px; line-height:1.4; text-wrap:balance;
+            background:radial-gradient(120% 150% at 50% -10%, #8A1D20 0%, #641216 42%, #3E090D 100%);
+            border:1px solid rgba(232,190,98,.85); outline:1px solid rgba(232,190,98,.38); outline-offset:-8px;
+            box-shadow:0 22px 50px rgba(0,0,0,.6), 0 2px 0 rgba(255,226,160,.18) inset; }
+        .hero-fiestas::before, .hero-fiestas::after { content:''; position:absolute; z-index:1; left:calc(-1 * var(--vuelo)); right:calc(-1 * var(--vuelo)); top:calc(-1 * var(--sube)); aspect-ratio:1300/232; pointer-events:none; }
+        .hero-fiestas::before { background:url('assets/navidad/guirnalda-1300.webp') center / 100% 100% no-repeat; background:image-set(url('assets/navidad/guirnalda-1300.avif') type('image/avif'), url('assets/navidad/guirnalda-1300.webp') type('image/webp')) center / 100% 100% no-repeat; }
+        .hero-fiestas::before { filter:drop-shadow(0 7px 7px rgba(0,0,0,.55)); }
+        .hero-fiestas::after { background:url('assets/navidad/guirnalda-luces.webp') center / 100% 100% no-repeat; background:image-set(url('assets/navidad/guirnalda-luces.avif') type('image/avif'), url('assets/navidad/guirnalda-luces.webp') type('image/webp')) center / 100% 100% no-repeat; }
+        .hero-fiestas::after { animation:titilar 2.8s ease-in-out infinite alternate; }
+        .hero-fiestas strong { display:block; font-family:'Cormorant Garamond',serif; font-size:35px; font-weight:600; line-height:1.05; color:#FFF3DA; text-shadow:0 2px 10px rgba(0,0,0,.45); }
+        .hero-fiestas span { display:block; margin-top:9px; font-size:16px; font-weight:700; color:#F3CD7C; }
+        html.fiestas .hero-actions { position:relative; z-index:1; }   /* que la sombra del cartel no caiga sobre los botones */
         .detail-body .detail-fiestas { margin-top:4px; color:var(--gold-lt); }
+        @media (prefers-reduced-motion:reduce) { .hero-luces::before, .hero-luces::after, .hero-fiestas::after { animation:none; opacity:.7; } }
         @media (max-width:540px) {
+            html.fiestas .hero-bg { background:url('assets/navidad/portada-movil.webp') center / cover no-repeat; background:image-set(url('assets/navidad/portada-movil.avif') type('image/avif'), url('assets/navidad/portada-movil.webp') type('image/webp')) center / cover no-repeat; }
+            html.fiestas .hero-luces::before { background:url('assets/navidad/luces-movil-a.webp') center / cover no-repeat; background:image-set(url('assets/navidad/luces-movil-a.avif') type('image/avif'), url('assets/navidad/luces-movil-a.webp') type('image/webp')) center / cover no-repeat; }
+            html.fiestas .hero-luces::after { background:url('assets/navidad/luces-movil-b.webp') center / cover no-repeat; background:image-set(url('assets/navidad/luces-movil-b.avif') type('image/avif'), url('assets/navidad/luces-movil-b.webp') type('image/webp')) center / cover no-repeat; }
+            .hero-fiestas::before { background:url('assets/navidad/guirnalda-780.webp') center / 100% 100% no-repeat; background:image-set(url('assets/navidad/guirnalda-780.avif') type('image/avif'), url('assets/navidad/guirnalda-780.webp') type('image/webp')) center / 100% 100% no-repeat; }
+            html.fiestas .hero-bg, html.fiestas .hero-luces::before, html.fiestas .hero-luces::after { background-position:72% center; }   /* el lazo del porche, a un lado del texto */
+            html.fiestas .hero-glow { background:radial-gradient(ellipse 78% 21% at 50% 39%, rgba(12,9,5,.72) 0%, rgba(12,9,5,.5) 45%, transparent 100%); }   /* apaga el sol, que cae detrás del nombre */
             html.fiestas .hero-tagline { display:none; }   /* el cartel ocupa el sitio del lema: así se lee entero hasta con el aviso de cookies */
-            html.fiestas .hero-title { margin-bottom:44px; }
-            .hero-fiestas { margin-bottom:18px; padding:36px 16px 17px; }
-            .hero-fiestas::before, .hero-fiestas::after { left:-8px; right:-8px; top:-26px; }
+            html.fiestas .hero-title { margin-bottom:46px; }
+            .hero-fiestas { --vuelo:11px; --sube:34px; margin-bottom:18px; padding:39px 16px 19px; }
             .hero-fiestas strong { font-size:30px; }
             .hero-fiestas span { font-size:15px; margin-top:6px; }
         }
         @media (max-width:540px) and (max-height:700px) {
-            html.fiestas .hero-title { margin-bottom:34px; }
-            .hero-fiestas { margin-bottom:14px; padding:33px 14px 14px; }
+            html.fiestas .hero-title { margin-bottom:36px; }
+            .hero-fiestas { margin-bottom:14px; padding:35px 14px 16px; }
             .hero-fiestas strong { font-size:27px; }
         }
         /* ordenador y tableta. Álvaro: «no disminuyas lo demás, que estaba bien el tamaño»: el logo, el nombre y los textos
            no se tocan; el cartel va más ancho y en una línea, y solo se juntan los espacios cuando la pantalla es baja. */
         @media (min-width:541px) {
             html.fiestas .hero { height:auto; min-height:100vh; padding:90px 0 24px; }   /* crece si no cabe, no se corta */
-            .hero-fiestas { max-width:620px; padding:44px 46px 18px; margin-bottom:24px; }
-            .hero-fiestas::before, .hero-fiestas::after { top:-36px; }
+            .hero-fiestas { max-width:620px; padding:62px 40px 24px; margin-bottom:24px; }
+        }
+        @media (min-width:541px) and (max-height:940px) {
+            html.fiestas .hero-tagline { display:none; }
+            html.fiestas .hero-title { margin-bottom:58px; }
         }
         @media (min-width:541px) and (max-height:880px) {
-            html.fiestas .hero-tagline { display:none; }
-            html.fiestas .hero-title { margin-bottom:46px; }
-            html.fiestas .hero-logo-wrap, html.fiestas .status-badge, html.fiestas .hero-eyebrow { margin-bottom:12px; }
-            .hero-fiestas { margin-bottom:20px; }
+            html.fiestas .hero-title { margin-bottom:54px; }
+            html.fiestas .hero-logo-wrap, html.fiestas .status-badge { margin-bottom:12px; }
+            html.fiestas .hero-eyebrow { margin-bottom:18px; }
+            .hero-fiestas { margin-bottom:20px; padding:56px 40px 20px; }
         }
-        @media (min-width:1200px) and (max-height:740px) { html.fiestas .hero { padding-top:28px; } }   /* portátil: el logo cabe entre el nombre y el menú */
+        @media (min-width:1200px) and (max-height:740px) {
+            html.fiestas .hero { padding-top:26px; }
+            html.fiestas .hero-logo-wrap { margin-bottom:6px; }
+            html.fiestas .status-badge { margin-bottom:9px; }
+            html.fiestas .hero-eyebrow { margin-bottom:15px; }
+            .hero-fiestas { padding:52px 40px 16px; outline-offset:-6px; }
+        }   /* portátil: el logo cabe entre el nombre y el menú */
     </style>
 
     <!-- Schema JSON-LD -->
@@ -1039,6 +1077,7 @@
     <div class="hero-bg"></div>
     <div class="hero-pattern"></div>
     <div class="hero-glow"></div>
+    <div class="hero-luces solo-fiestas" aria-hidden="true"></div>
     <div class="hero-ring hero-ring-1"></div>
     <div class="hero-ring hero-ring-2"></div>
     <div class="hero-content">
