@@ -57,7 +57,32 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Lato:wght@400;700&display=block" rel="stylesheet">
+    <!-- LETRA SIN SALTOS (23-dic-2026, lo pidió Álvaro): al entrar o recargar se veía «Salomn Tenerife» con otra letra
+         un instante. La cabecera y la portada esperan a tener la suya y aparecen con un fundido. Si la letra tarda o
+         falla, a los 1,5 s se muestran igual. -->
+    <script>
+    (function () {
+        var h = document.documentElement, f = document.fonts;
+        if (!f || !f.load || !window.Promise) return;
+        h.classList.add('esperando-letra');
+        function ver() { h.classList.remove('esperando-letra'); }
+        Promise.all(["400 100px 'Great Vibes'", "500 20px 'Cormorant Garamond'", "600 30px 'Cormorant Garamond'", "italic 500 22px 'Cormorant Garamond'", "400 16px Lato", "700 12px Lato"]
+            .map(function (l) { return f.load(l); })).then(ver, ver);
+        setTimeout(ver, 1500);
+    })();
+    </script>
+    <!-- AVISO DE FIESTAS (23-dic-2026): abre todos los días, también los festivos (lo dijo Álvaro).
+         Se ve hasta el 6-ene-2027 incluido, con la fecha de Canarias, y el 7 desaparece solo.
+         Para otras fiestas: cambiar FIN y los textos con la clase «solo-fiestas». -->
+    <script>
+    (function () {
+        var FIN = '2027-01-06', hoy;
+        try { hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'Atlantic/Canary', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+        catch (e) { hoy = new Date().toISOString().slice(0, 10); }
+        if (hoy <= FIN) document.documentElement.classList.add('fiestas');
+    })();
+    </script>
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         picture { display:contents; }
@@ -751,6 +776,54 @@
             .hero-title { font-size:64px; margin-bottom:18px; }
             .hero-tagline { margin-bottom:22px; }
         }
+
+        /* la letra no cambia a la vista: ver el script «LETRA SIN SALTOS» de la cabecera */
+        .hero-content { transition:opacity .35s ease; }
+        html.esperando-letra .hero-content, html.esperando-letra #navbar { opacity:0; }
+
+        /* ══ AVISO DE FIESTAS (23-dic-2026): se ve solo mientras <html> tenga la clase «fiestas» ══ */
+        .solo-fiestas { display:none; }
+        html.fiestas .hero-fiestas { display:block; }
+        html.fiestas .detail-body .detail-fiestas { display:block; }
+        /* cartel navideño: Álvaro, «destaca un poco más, que pasa desapercibido, y dale un toque navideño».
+           La guirnalda y las luces salen de material/guirnalda-navidad.py */
+        html.fiestas .hero-tagline { margin-bottom:44px; }
+        .hero-fiestas { position:relative; margin:0 auto 26px; max-width:460px; padding:42px 22px 20px; border-radius:10px; line-height:1.4; text-wrap:balance;
+            background:#7C1813; box-shadow:inset 0 0 0 5px #7C1813, inset 0 0 0 6px rgba(232,184,75,.75), 0 14px 38px rgba(0,0,0,.5); }
+        .hero-fiestas::before, .hero-fiestas::after { content:''; position:absolute; left:-10px; right:-10px; top:-30px; aspect-ratio:460/84; background:url('/assets/guirnalda-navidad.svg') center/100% 100% no-repeat; pointer-events:none; }
+        .hero-fiestas::after { background-image:url('/assets/guirnalda-luces.svg'); animation:luces 2.6s ease-in-out infinite alternate; }
+        @keyframes luces { from { opacity:.25; } to { opacity:1; } }
+        @media (prefers-reduced-motion:reduce) { .hero-fiestas::after { animation:none; opacity:.7; } }
+        .hero-fiestas strong { display:block; font-family:'Cormorant Garamond',serif; font-size:33px; font-weight:600; line-height:1.05; color:#FFF6E2; }
+        .hero-fiestas span { display:block; margin-top:8px; font-size:16px; font-weight:700; color:#F6D58A; }
+        .detail-body .detail-fiestas { margin-top:4px; color:var(--gold-lt); }
+        @media (max-width:540px) {
+            html.fiestas .hero-tagline { display:none; }   /* el cartel ocupa el sitio del lema: así se lee entero hasta con el aviso de cookies */
+            html.fiestas .hero-title { margin-bottom:44px; }
+            .hero-fiestas { margin-bottom:18px; padding:36px 16px 17px; }
+            .hero-fiestas::before, .hero-fiestas::after { left:-8px; right:-8px; top:-26px; }
+            .hero-fiestas strong { font-size:30px; }
+            .hero-fiestas span { font-size:15px; margin-top:6px; }
+        }
+        @media (max-width:540px) and (max-height:700px) {
+            html.fiestas .hero-title { margin-bottom:34px; }
+            .hero-fiestas { margin-bottom:14px; padding:33px 14px 14px; }
+            .hero-fiestas strong { font-size:27px; }
+        }
+        /* ordenador y tableta. Álvaro: «no disminuyas lo demás, que estaba bien el tamaño»: el logo, el nombre y los textos
+           no se tocan; el cartel va más ancho y en una línea, y solo se juntan los espacios cuando la pantalla es baja. */
+        @media (min-width:541px) {
+            html.fiestas .hero { height:auto; min-height:100vh; padding:90px 0 24px; }   /* crece si no cabe, no se corta */
+            .hero-fiestas { max-width:620px; padding:44px 46px 18px; margin-bottom:24px; }
+            .hero-fiestas::before, .hero-fiestas::after { top:-36px; }
+        }
+        @media (min-width:541px) and (max-height:880px) {
+            html.fiestas .hero-tagline { display:none; }
+            html.fiestas .hero-title { margin-bottom:46px; }
+            html.fiestas .hero-logo-wrap, html.fiestas .status-badge, html.fiestas .hero-eyebrow { margin-bottom:12px; }
+            .hero-fiestas { margin-bottom:20px; }
+        }
+        @media (min-width:1200px) and (max-height:740px) { html.fiestas .hero { padding-top:28px; } }   /* portátil: el logo cabe entre el nombre y el menú */
     </style>
 
     <!-- Schema JSON-LD -->
@@ -778,6 +851,13 @@
       "openingHoursSpecification": {
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+        "opens": "12:45",
+        "closes": "21:30"
+      },
+      "specialOpeningHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "validFrom": "2026-12-24",
+        "validThrough": "2027-01-06",
         "opens": "12:45",
         "closes": "21:30"
       },
@@ -974,6 +1054,7 @@
         <p class="hero-eyebrow">Santa Cruz de Tenerife &nbsp;✦&nbsp; African food</p>
         <h1 class="hero-title">Salomn<em>Tenerife</em><span class="sr-only"> — African Restaurant in Santa Cruz de Tenerife</span></h1>
         <p class="hero-tagline">"The taste of Africa in the heart of Tenerife"</p>
+        <p class="hero-fiestas solo-fiestas"><strong>Open every day this festive season</strong> <span>Christmas Day, New Year's Day and 6 January included</span></p>
         <div class="hero-actions">
             <a href="#carta" class="btn-primary">See the menu &nbsp;→</a>
             <a href="#contacto" class="btn-ghost">Book a table</a>
@@ -1167,7 +1248,7 @@
             </div>
             <div class="detail rv" style="transition-delay:.29s">
                 <div class="detail-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg></div>
-                <div class="detail-body"><strong>Opening hours</strong><span>Every day &nbsp;·&nbsp; 12:45 – 21:30</span></div>
+                <div class="detail-body"><strong>Opening hours</strong><span>Every day &nbsp;·&nbsp; 12:45 – 21:30</span><span class="detail-fiestas solo-fiestas">Also on 24, 25 and 31 December, 1 and 6 January</span></div>
             </div>
             <div class="detail rv" style="transition-delay:.36s">
                 <div class="detail-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></div>
