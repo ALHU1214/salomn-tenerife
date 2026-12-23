@@ -73,14 +73,12 @@
     })();
     </script>
     <!-- AVISO DE FIESTAS (23-dic-2026): abre todos los días, también los festivos (lo dijo Álvaro).
-         Se ve hasta el 6-ene-2027 incluido, con la fecha de Canarias, y el 7 desaparece solo.
+         Desaparece solo el 6-ene-2027 a las 22:00, hora de Canarias (en invierno es la hora UTC; en verano, una menos).
          Para otras fiestas: cambiar FIN y los textos con la clase «solo-fiestas». -->
     <script>
     (function () {
-        var FIN = '2027-01-06', hoy;
-        try { hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'Atlantic/Canary', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
-        catch (e) { hoy = new Date().toISOString().slice(0, 10); }
-        if (hoy <= FIN) document.documentElement.classList.add('fiestas');
+        var FIN = Date.parse('2027-01-06T22:00:00Z');
+        if (Date.now() < FIN) document.documentElement.classList.add('fiestas');
     })();
     </script>
     <style>
