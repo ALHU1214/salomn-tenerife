@@ -1689,8 +1689,20 @@
         try { localStorage.setItem(KEY, JSON.stringify({ analytics: !!analytics, ts: Date.now() })); } catch (e) {}
     }
 
+    /* 24-dic-2026: abriendo la web una vez con ?no-medir (o ?no-contar), ese navegador deja de contar en Analytics aunque
+       acepte las cookies; con ?medir (o ?contar) vuelve a contar. Para no inflar las visitas con las pruebas. */
+    var noContar = false;
+    try {
+        var q = new URLSearchParams(location.search);
+        var no = q.has('no-medir') || q.has('no-contar'), si = q.has('medir') || q.has('contar');
+        if (no) { localStorage.setItem('salomn-no-contar', '1'); borrarCookiesGA(); }
+        if (si) localStorage.removeItem('salomn-no-contar');
+        if (no || si) history.replaceState(null, '', location.pathname + location.hash);
+        noContar = !!localStorage.getItem('salomn-no-contar');
+    } catch (e) {}
+
     function cargarGA() {
-        if (gaCargado) return;
+        if (gaCargado || noContar) return;
         gaCargado = true;
         window.dataLayer = window.dataLayer || [];
         window.gtag = function () { window.dataLayer.push(arguments); };
